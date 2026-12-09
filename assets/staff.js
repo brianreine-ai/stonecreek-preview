@@ -156,10 +156,10 @@
     $("tab-app").hidden = !can("application");
     $("tab-mnt").hidden = !can("maintenance");
     $("tab-tours").hidden = ["admin", "manager"].indexOf(state.role) < 0;
-    $("tab-leases").hidden = ["admin", "manager"].indexOf(state.role) < 0;
     $("tab-rr").hidden = ["admin", "manager", "finance"].indexOf(state.role) < 0;
     $("tab-wo").hidden = ["admin", "manager", "maintenance", "finance"].indexOf(state.role) < 0;
     $("tab-acct").hidden = ["admin", "manager", "finance"].indexOf(state.role) < 0;
+    if (window.SCNav) window.SCNav.applyRole(state.role);
     $("q").oninput = function () { renderList(); };
     $("tab-app").onclick = function () { openTab("application"); };
     $("tab-mnt").onclick = function () { openTab("maintenance"); };
@@ -168,7 +168,7 @@
     $("back").onclick = closeDetail;
     refreshCounts();
     if (!can("application") && !can("maintenance")) { location.href = state.role === "finance" ? "rent-roll/" : "work-orders/"; return; }
-    openTab(can("application") ? "application" : "maintenance");
+    openTab(location.hash === "#repairs" && can("maintenance") ? "maintenance" : (can("application") ? "application" : "maintenance"));
   }
 
   function refreshCounts() {
